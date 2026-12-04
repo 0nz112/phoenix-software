@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+/*
+ * PHOENIX Design System — tokens
+ * Source of truth: the live identity at https://phoenixiq.online (extracted Dec 2026).
+ *   Ember  #E0480F / #FF5A1F (dark)   — primary
+ *   Flame  #EE8A12 / #FFA22E (dark)   — secondary
+ *   Gold   #C98A12 / #FFD27A (dark)   — accent
+ *   Crimson #A8231A / #C4301F (dark)  — destructive / depth
+ *   Fire gradient 120deg #B3261E → #FF5A1F → #FFA22E → #FFD27A
+ *   Logo gradient #E3161B → #F77B1E
+ * Dark mode is the default. Light mode uses the warm parchment palette of the site.
+ * Brand colours can be overridden at runtime from company settings (see ThemeStyle).
+ */
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --background: #f5ece2;
+  --background-2: #ede0d2;
+  --foreground: #24170f;
+  --card: #fff8f1;
+  --card-2: #f8eee3;
+  --card-foreground: #24170f;
+  --popover: #fff8f1;
+  --popover-foreground: #24170f;
+  --muted: #ede0d2;
+  --muted-foreground: #6c5748;
+  --border: rgba(70, 35, 15, 0.13);
+  --input: rgba(70, 35, 15, 0.18);
+  --ring: #e0480f;
+
+  --primary: #e0480f; /* ember */
+  --primary-foreground: #ffffff;
+  --secondary: #f8eee3;
+  --secondary-foreground: #24170f;
+  --accent: #ee8a12; /* flame */
+  --accent-foreground: #24170f;
+  --gold: #c98a12;
+  --crimson: #a8231a;
+  --destructive: #c4301f;
+  --destructive-foreground: #ffffff;
+  --success: #1f9d57;
+  --warning: #c98a12;
+  --info: #2f6fdb;
+
+  --screen: #1a120e;
+  --screen-2: #241914;
+  --screen-foreground: #f5e8da;
+  --glow: rgba(224, 72, 15, 0.22);
+
+  --sidebar: #fff8f1;
+  --sidebar-foreground: #24170f;
+  --sidebar-border: rgba(70, 35, 15, 0.1);
+
+  --chart-1: #e0480f;
+  --chart-2: #ee8a12;
+  --chart-3: #c98a12;
+  --chart-4: #a8231a;
+  --chart-5: #6c5748;
+
+  --fire: linear-gradient(120deg, #b3261e, #ff5a1f 35%, #ffa22e 70%, #ffd27a);
+  --fire-soft: linear-gradient(135deg, #ff5a1f, #ffa22e 55%, #ffd27a);
+  --ember-deep: linear-gradient(135deg, #3a1d12, #8a2415 50%, #ff5a1f);
+  --logo-gradient: linear-gradient(0deg, #e3161b, #f77b1e);
+
+  --shadow-sm: 0 1px 2px rgba(70, 35, 15, 0.08);
+  --shadow-md: 0 8px 24px -8px rgba(70, 35, 15, 0.18);
+  --shadow-lg: 0 24px 60px -20px rgba(70, 35, 15, 0.28);
+  --shadow-glow: 0 10px 40px -10px var(--glow);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #150f0c;
+  --background-2: #1b1310;
+  --foreground: #f5e8da;
+  --card: #211712;
+  --card-2: #281c16;
+  --card-foreground: #f5e8da;
+  --popover: #241914;
+  --popover-foreground: #f5e8da;
+  --muted: #281c16;
+  --muted-foreground: #b7a391;
+  --border: rgba(255, 190, 140, 0.12);
+  --input: rgba(255, 190, 140, 0.18);
+  --ring: #ff5a1f;
+
+  --primary: #ff5a1f;
+  --primary-foreground: #ffffff;
+  --secondary: #281c16;
+  --secondary-foreground: #f5e8da;
+  --accent: #ffa22e;
+  --accent-foreground: #150f0c;
+  --gold: #ffd27a;
+  --crimson: #c4301f;
+  --destructive: #e5483a;
+  --destructive-foreground: #ffffff;
+  --success: #3ddc84;
+  --warning: #ffd27a;
+  --info: #6aa8ff;
+
+  --glow: rgba(255, 90, 31, 0.32);
+
+  --sidebar: #1b1310;
+  --sidebar-foreground: #f5e8da;
+  --sidebar-border: rgba(255, 190, 140, 0.1);
+
+  --chart-1: #ff5a1f;
+  --chart-2: #ffa22e;
+  --chart-3: #ffd27a;
+  --chart-4: #c4301f;
+  --chart-5: #b7a391;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-2: var(--background-2);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-2: var(--card-2);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--gold);
+  --color-crimson: var(--crimson);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-screen: var(--screen);
+  --color-screen-2: var(--screen-2);
+  --color-screen-foreground: var(--screen-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --font-sans: var(--font-body), "IBM Plex Sans Arabic", Tahoma, "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-display-face), "Alexandria", var(--font-body), Tahoma, system-ui, sans-serif;
+
+  /* Radius scale — mirrors the site (10 / 18 / 28) */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --radius-2xl: 28px;
+
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-glow: var(--shadow-glow);
+
+  --ease-phoenix: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --animate-rise: rise 0.6s var(--ease-phoenix) both;
+  --animate-ember: ember 3.5s ease-in-out infinite;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes ember {
+    0%, 100% { opacity: 0.55; transform: translateY(0) scale(1); }
+    50% { opacity: 1; transform: translateY(-6px) scale(1.04); }
+  }
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01";
+    -webkit-font-smoothing: antialiased;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  /* Numbers stay Latin and readable inside Arabic text */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .text-fire {
+    background: var(--fire);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-fire {
+    background-image: var(--fire);
+  }
+  .bg-fire-soft {
+    background-image: var(--fire-soft);
+  }
+  .bg-ember-deep {
+    background-image: var(--ember-deep);
+  }
+  .glow {
+    box-shadow: var(--shadow-glow);
+  }
+  .surface-grid {
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+  .skeleton {
+    background: linear-gradient(90deg, var(--muted) 25%, var(--card-2) 50%, var(--muted) 75%);
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
